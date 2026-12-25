@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python-version: ["3.10", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests (including sanitization check)
+        run: python3 -m unittest discover -s tests -v
+      - name: Run Layer 1 microbenchmark
+        run: python3 benchmarks/run_microbench.py --markdown
+      - name: Smoke test install.sh and uninstall.sh in isolated temp dir
+        run: |
+          TMP_ROOT="$(mktemp -d)"
+          ./install.sh --plugin-dir "${TMP_ROOT}/plugin" --bin-dir "${TMP_ROOT}/bin"
+          "${TMP_ROOT}/bin/agy-speed" status
+          ./uninstall.sh --plugin-dir "${TMP_ROOT}/plugin" --bin-dir "${TMP_ROOT}/bin"
+          test ! -e "${TMP_ROOT}/plugin"
+          test ! -e "${TMP_ROOT}/bin/agy-speed"
+          rm -rf "${TMP_ROOT}"

@@ -1,0 +1,17 @@
+{
+  "agy-command-output-compactor": {
+    "enabled": true,
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./scripts/pre_tool_compact_hook.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

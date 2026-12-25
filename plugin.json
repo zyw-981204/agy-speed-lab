@@ -1,0 +1,7 @@
+{
+  "name": "agy-speed-lab",
+  "displayName": "AGY Speed Lab",
+  "version": "0.2.0",
+  "description": "Zero-dependency latency and token-efficiency toolkit for Antigravity CLI: class-aware 9KB PreToolUse command output compaction with 20% native holdout, parallel tool-call & Flash subagent rules, and a dual-metric benchmark suite.",
+  "license": "MIT"
+}

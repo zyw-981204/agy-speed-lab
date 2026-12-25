@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "experiments": {
+    "command_output_compactor": {
+      "enabled": true,
+      "description": "Class-aware PreToolUse wrapper for run_command: passes <=9KB outputs and non-noisy classes (diff/structured/unknown) untouched to the host, compacts noisy >9KB build/test logs into header + buried error blocks (+/-2 context) + tail with explicit line-number gaps, and holds out 20% of sessions as a native control group.",
+      "max_bytes": 9216,
+      "max_lines": 0,
+      "live_notice_sec": 12,
+      "spill_ttl_hours": 24,
+      "enabled_classes": [
+        "noisy"
+      ],
+      "holdout_pct": 20,
+      "extra_skip_prefixes": [],
+      "extra_skip_substrings": []
+    },
+    "flash_subagent_offload_rules": {
+      "enabled": true,
+      "description": "Delegate heavy read-only scans (>=3 large files/logs/screenshots or main context >=150k) to a Flash research subagent while keeping coding/decisions on full model depth."
+    },
+    "output_hygiene_rules": {
+      "enabled": true,
+      "description": "Command output hygiene and parallel read-only tool call guidelines so each call gets its own ~10KB host output budget."
+    }
+  }
+}
